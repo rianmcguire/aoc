@@ -1,4 +1,4 @@
-#!/usr/bin/env -S RUBY_THREAD_VM_STACK_SIZE=2000000 RUBY_THREAD_MACHINE_STACK_SIZE=2000000 ruby
+#!/usr/bin/env ruby
 
 BUTTONS = ARGF.read.chomp.split.map do |b|
   case b.gsub(/[\[\]]/, '')
@@ -33,16 +33,17 @@ def apply(seq)
 end
 
 $found = Set.new
-def dfs(state, seq=[])
-  return unless $found.add?(state)
+stack = [0]
+while stack.any?
+  state = stack.pop
+  next unless $found.add?(state)
 
   BUTTONS.each do |b|
     result = b.call(state)
     if result.to_s.length <= 4
-      dfs(result, [*seq, b])
+      stack.push(result)
     end
   end
 end
 
-dfs(0)
 puts $found.sum
