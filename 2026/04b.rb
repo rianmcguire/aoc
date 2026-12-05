@@ -7,11 +7,10 @@ def every_nth(string, nth, offset)
 end
 
 def search(barcode)
-  (1..barcode.length).each do |length|
-    possible = length.times.all? do |i|
+  (1..barcode.length).find do |length|
+    length.times.all? do |i|
       every_nth(barcode, length, i).filter { _1 != "?" }.uniq.length <= 1
     end
-    return length if possible
   end
 end
 
